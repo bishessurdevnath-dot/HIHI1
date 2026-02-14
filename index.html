@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunflower Valentine · flying NO</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7e398;
+      transition: background 0.5s ease;
+      position: relative;
+      overflow: hidden; /* keep fireworks contained */
+    }
+
+    /* 🌻 LIVING SUNFLOWER BACKGROUND (with waving petals effect) */
+    .sunflower-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 15% 25%, #ffd966 6%, transparent 28%),
+                  radial-gradient(circle at 80% 70%, #f9b81b 10%, transparent 35%),
+                  radial-gradient(circle at 30% 80%, #ffb347 14%, transparent 38%),
+                  radial-gradient(circle at 70% 15%, #ffe052 8%, transparent 30%),
+                  radial-gradient(circle at 45% 45%, #f9c440 18%, transparent 45%),
+                  repeating-radial-gradient(circle at 30% 40%, #ffd58c 2px, #fce79d 8px, transparent 20px);
+      background-size: 300px 300px, 320px 320px, 280px 280px, 260px 260px, 400px 400px, auto;
+      animation: sway 12s infinite alternate ease-in-out;
+    }
+
+    @keyframes sway {
+      0% { filter: hue-rotate(0deg) brightness(1); background-position: 0% 0%, 10% 5%, 20% 10%, 30% 15%, 5% 8%; }
+      100% { filter: hue-rotate(6deg) brightness(1.05); background-position: 3% 3%, 15% 8%, 25% 5%, 35% 10%, 8% 12%; }
+    }
+
+    .sunflower-bg::after {
+      content: "🌻  🌻  🌻  🌻";
+      position: absolute;
+      bottom: 5%;
+      left: -10%;
+      width: 120%;
+      font-size: 9vw;
+      color: rgba(220, 160, 30, 0.25);
+      white-space: nowrap;
+      transform: rotate(-3deg) scale(1.2);
+      animation: drift 22s infinite linear;
+      text-shadow: 8px 8px 0 #ffdb7c;
+    }
+
+    @keyframes drift {
+      0% { transform: rotate(-3deg) translateX(-5%); }
+      50% { transform: rotate(0deg) translateX(5%); }
+      100% { transform: rotate(-3deg) translateX(-5%); }
+    }
+
+    /* card with glass effect */
+    .card {
+      background: rgba(255, 250, 220, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.25), 0 0 0 8px #fece5e inset;
+      padding: 2.8rem 3rem;
+      max-width: 750px;
+      width: 90%;
+      text-align: center;
+      z-index: 15;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.4s;
+      border: 4px solid #ffb82e;
+    }
+
+    .card:hover {
+      box-shadow: 0 40px 70px rgba(255, 200, 0, 0.5), 0 0 0 8px #ffa01c inset;
+      transform: scale(1.01);
+    }
+
+    h1, .big-question {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #1e4a1e;
+      text-shadow: 4px 4px 0 #ffcf4d;
+      margin-bottom: 2rem;
+      letter-spacing: -0.5px;
+      animation: gentlePop 2s infinite;
+    }
+
+    @keyframes gentlePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); text-shadow: 6px 6px 0 #f5b41b; }
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      min-height: 280px;
+      position: relative;
+      margin: 20px 0 10px;
+      background: rgba(255, 255, 180, 0.3);
+      border-radius: 40px;
+      padding: 2rem;
+    }
+
+    .valentine-btn {
+      font-size: 2.5rem;
+      font-weight: bold;
+      padding: 1rem 3rem;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 12px 0 #7b4d2e, 0 15px 25px rgba(0,0,0,0.25);
+      letter-spacing: 1.5px;
+      position: relative;
+      z-index: 20;
+      border: 3px solid #ffe484;
+    }
+
+    #btn-heah {
+      background: #2b7a4b;
+      color: #fef9c3;
+      flex-shrink: 0;
+    }
+
+    #btn-heah:hover {
+      transform: scale(1.2) rotate(1deg);
+      background: #3da15b;
+      box-shadow: 0 8px 0 #6b4226, 0 20px 30px gold;
+    }
+
+    /* THE ESCAPE ARTIST NO BUTTON */
+    #btn-no {
+      background: linear-gradient(135deg, #c85555, #b13e3e);
+      color: white;
+      border: 3px solid #ffb347;
+      position: absolute;  /* absolutely positioned inside button-group */
+      cursor: not-allowed;
+      transition: left 0.12s ease-out, top 0.12s ease-out;
+      z-index: 100;
+      will-change: left, top, transform;
+      box-shadow: 0 12px 0 #632d2d, 0 15px 25px #8b2e2e, 0 0 0 0 rgba(255, 100, 100, 0.7);
+      touch-action: none;  /* prevent default touch actions */
+      animation: noGlow 2s infinite ease-in-out, noShake 0.1s ease-in-out;
+      pointer-events: auto;
+    }
+
+    #btn-no:hover {
+      transform: scale(1.15) rotate(-5deg);
+      box-shadow: 0 8px 0 #632d2d, 0 20px 35px #c85555, 0 0 20px rgba(255, 100, 100, 0.9);
+      background: linear-gradient(135deg, #d87777, #c85555);
+      pointer-events: none;
+    }
+
+    #btn-no.locked {
+      animation: noGlow 2s infinite ease-in-out, lockShake 0.3s ease-in-out;
+      opacity: 0.7;
+      cursor: not-allowed !important;
+    }
+
+    @keyframes noGlow {
+      0%, 100% { box-shadow: 0 12px 0 #632d2d, 0 15px 25px #8b2e2e, 0 0 0 0 rgba(255, 100, 100, 0.7); }
+      50% { box-shadow: 0 12px 0 #632d2d, 0 15px 25px #8b2e2e, 0 0 15px 5px rgba(255, 100, 100, 0.4); }
+    }
+
+    @keyframes noShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      10% { transform: translateX(-8px) rotate(-2deg); }
+      20% { transform: translateX(8px) rotate(2deg); }
+      30% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      50% { transform: translateX(0) rotate(0deg); }
+    }
+
+    @keyframes attemptWarning {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(-3deg); box-shadow: 0 8px 0 #632d2d, 0 20px 35px #ff6666, 0 0 30px 8px rgba(255, 100, 100, 0.8); }
+      50% { transform: scale(1.15) rotate(3deg); }
+      75% { transform: scale(1.1) rotate(-3deg); }
+    }
+
+    /* extra class to disable clicks via pointer-events when fleeing? but we also use js preventDefault.
+       We'll combine both: on mousemove we move and also temporarily disable pointer-events for 20ms to be safe */
+    .no-flee {
+      pointer-events: none;  /* used during extreme jumps */
+    }
+
+    .message-text {
+      font-size: 2.5rem;
+      color: #1d4d1d;
+      background: #fffef0;
+      padding: 1.5rem;
+      border-radius: 90px 20px 90px 20px;
+      border: 6px dashed #f9b81b;
+      margin: 1rem 0;
+      font-weight: 700;
+      line-height: 1.4;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      animation: glowMessage 2s infinite alternate;
+    }
+
+    @keyframes glowMessage {
+      0% { border-color: #f9b81b; }
+      100% { border-color: #ffdd55; box-shadow: 0 0 30px #f9b43a; }
+    }
+
+    .small-miss {
+      font-size: 2.3rem;
+      background: #fff1d2;
+    }
+
+    .acchah-btn {
+      background: #ff9800;
+      border: none;
+      font-size: 2.3rem;
+      padding: 1rem 3rem;
+      border-radius: 60px;
+      font-weight: bold;
+      color: #2e401c;
+      box-shadow: 0 10px 0 #b45f06;
+      margin-top: 2rem;
+      cursor: pointer;
+      transition: 0.1s;
+      border: 4px solid #ffe552;
+    }
+
+    .acchah-btn:hover {
+      transform: translateY(-6px) scale(1.1);
+      box-shadow: 0 15px 0 #b45f06;
+      background: #ffb42b;
+    }
+
+    /* pages visibility */
+    .page { display: none; }
+    .active-page { display: block; }
+
+    /* fireworks with more crackle */
+    .fireworks-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .firework-particle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      box-shadow: 0 0 30px 8px gold;
+      background: radial-gradient(circle, #fff5b0, #ff9900);
+      animation: bang 1s ease-out forwards;
+    }
+
+    @keyframes bang {
+      0% { transform: scale(0.2); opacity: 1; }
+      80% { opacity: 0.9; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    .glitter-star {
+      position: absolute;
+      font-size: 2.8rem;
+      animation: twinkle 2s infinite alternate;
+      filter: drop-shadow(0 0 6px orange);
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: rotate(0deg) scale(1); }
+      100% { opacity: 1; transform: rotate(10deg) scale(1.6); text-shadow: 0 0 20px gold; }
+    }
+
+    /* floating balloons */
+    .balloon {
+      position: fixed;
+      width: 50px;
+      height: 60px;
+      border-radius: 50% 50% 50% 0;
+      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(255,100,100,0.8));
+      transform: rotate(-45deg);
+      pointer-events: none;
+      z-index: 1;
+      animation: float-up 6s infinite ease-in;
+      box-shadow: inset -2px -8px 5px rgba(0,0,0,0.1);
+    }
+
+    .balloon::before {
+      content: '';
+      position: absolute;
+      width: 1px;
+      height: 40px;
+      background: rgba(200, 100, 100, 0.4);
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+    }
+
+    .balloon-1 { left: 5%; animation-delay: 0s; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(255, 100, 100, 0.8)); }
+    .balloon-2 { left: 15%; animation-delay: 1.2s; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(100, 150, 255, 0.8)); }
+    .balloon-3 { left: 25%; animation-delay: 2.4s; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(255, 200, 100, 0.8)); }
+    .balloon-4 { left: 35%; animation-delay: 3.6s; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(200, 100, 200, 0.8)); }
+    .balloon-5 { left: 45%; animation-delay: 4.8s; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(100, 200, 100, 0.8)); }
+    .balloon-6 { left: 55%; animation-delay: 0.6s; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(255, 100, 100, 0.8)); }
+    .balloon-7 { left: 65%; animation-delay: 1.8s; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(100, 150, 255, 0.8)); }
+    .balloon-8 { left: 75%; animation-delay: 3s; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(255, 200, 100, 0.8)); }
+    .balloon-9 { left: 85%; animation-delay: 4.2s; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.8), rgba(200, 100, 200, 0.8)); }
+
+    @keyframes float-up {
+      0% { bottom: -80px; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { bottom: 110vh; opacity: 0; transform: rotate(-45deg) translateX(30px); }
+    }
+
+    /* floating fireworks on page 2 */
+    .floating-spark {
+      position: fixed;
+      border-radius: 50%;
+      box-shadow: 0 0 20px 5px gold;
+      background: radial-gradient(circle, #fffeb0, #ffaa00);
+      pointer-events: none;
+      z-index: 2;
+      animation: float-spark 4s infinite ease-in-out;
+    }
+
+    .spark-1 { width: 12px; height: 12px; left: 10%; animation-delay: 0s; }
+    .spark-2 { width: 16px; height: 16px; left: 20%; animation-delay: 0.5s; }
+    .spark-3 { width: 10px; height: 10px; left: 30%; animation-delay: 1s; }
+    .spark-4 { width: 14px; height: 14px; left: 40%; animation-delay: 1.5s; }
+    .spark-5 { width: 11px; height: 11px; left: 50%; animation-delay: 2s; }
+    .spark-6 { width: 15px; height: 15px; left: 60%; animation-delay: 0.3s; }
+    .spark-7 { width: 13px; height: 13px; left: 70%; animation-delay: 0.8s; }
+    .spark-8 { width: 12px; height: 12px; left: 80%; animation-delay: 1.3s; }
+    .spark-9 { width: 16px; height: 16px; left: 90%; animation-delay: 1.8s; }
+
+    @keyframes float-spark {
+      0% { bottom: -50px; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { bottom: 100vh; opacity: 0; transform: translateY(-20px); }
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      .card { padding: 1.8rem 1.5rem; }
+      h1 { font-size: 2.2rem; }
+      .valentine-btn { font-size: 1.8rem; padding: 0.9rem 2.2rem; }
+      #btn-no { font-size: 1.8rem; padding: 0.9rem 2.2rem; }
+      .button-group { min-height: 240px; padding: 1.5rem; gap: 2rem; }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 1.5rem 1rem; }
+      h1 { font-size: 1.8rem; }
+      .valentine-btn { font-size: 1.5rem; padding: 0.8rem 1.8rem; }
+      #btn-no { font-size: 1.5rem; padding: 0.8rem 1.8rem; }
+      .button-group { min-height: 200px; padding: 1rem; gap: 1.5rem; }
+      .message-text { font-size: 1.8rem; padding: 1rem; }
+      .acchah-btn { font-size: 1.8rem; padding: 0.8rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sunflower-bg"></div>
+  <div id="fireworks-container" class="fireworks-overlay" style="display: none;"></div>
+
+  <div class="card">
+    <!-- page 1 question -->
+    <div id="page1" class="active-page page">
+      <h1 class="big-question">🌸 Will you be my valentine? 🌻</h1>
+      <div class="button-group" id="button-group">
+        <button class="valentine-btn" id="btn-heah">heah 🌻</button>
+        <button class="valentine-btn" id="btn-no">no </button>
+      </div>
+      <p style="margin-top: 2rem; font-size: 1.4rem; color: #6b3f00; animation: gentlePop 3s infinite;">(no is shy — it will run from your cursor!)</p>
+      <!-- floating balloons -->
+      <div class="balloon balloon-1"></div>
+      <div class="balloon balloon-2"></div>
+      <div class="balloon balloon-3"></div>
+      <div class="balloon balloon-4"></div>
+      <div class="balloon balloon-5"></div>
+      <div class="balloon balloon-6"></div>
+      <div class="balloon balloon-7"></div>
+      <div class="balloon balloon-8"></div>
+      <div class="balloon balloon-9"></div>
+    </div>
+
+    <!-- page 2 : heah + fireworks -->
+    <div id="page2" class="page">
+      <div class="message-text">💖 Hihi, i know My Mona is my valentine. you love me😁</div>
+      <button class="acchah-btn" id="btn-acchah">acchah!</button>
+      <div style="margin-top: 25px; font-size: 2.2rem;">🎆🎇✨💥💫</div>
+      <!-- floating fireworks -->
+      <div class="floating-spark spark-1"></div>
+      <div class="floating-spark spark-2"></div>
+      <div class="floating-spark spark-3"></div>
+      <div class="floating-spark spark-4"></div>
+      <div class="floating-spark spark-5"></div>
+      <div class="floating-spark spark-6"></div>
+      <div class="floating-spark spark-7"></div>
+      <div class="floating-spark spark-8"></div>
+      <div class="floating-spark spark-9"></div>
+    </div>
+
+    <!-- page 3 : miss you -->
+    <div id="page3" class="page">
+      <div class="message-text small-miss">Miss you so so so much, <br> My heart is aching so deeply for you, Dont know when i will see you 💔🌻</div>
+      <div style="margin-top: 2.5rem; font-size: 4rem;">🥺💛🌼</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- ELEMENTS -----
+      const page1 = document.getElementById('page1');
+      const page2 = document.getElementById('page2');
+      const page3 = document.getElementById('page3');
+      const btnHeah = document.getElementById('btn-heah');
+      const btnNo = document.getElementById('btn-no');
+      const btnAcchah = document.getElementById('btn-acchah');
+      const fireworksContainer = document.getElementById('fireworks-container');
+      const buttonGroup = document.getElementById('button-group');
+      
+      // state
+      let activePage = 'page1';
+      let noActive = true;          // no button can move
+      let noAttemptCount = 0;        // track attempts to interact
+      let noLocked = false;          // lock after first attempt
+      let chaseInterval = null;
+      let groupRect = buttonGroup.getBoundingClientRect();
+      let noRect = btnNo.getBoundingClientRect();
+
+      // ---- make NO BUTTON run away like crazy (interactive) ----
+      function updateGroupRect() {
+        groupRect = buttonGroup.getBoundingClientRect();
+        noRect = btnNo.getBoundingClientRect();
+      }
+
+      // move no button to random safe area, but we'll use mouse-flee instead of just random.
+      // but we want it to move away from cursor! let's create a flee function.
+      function fleeFromCursor(e) {
+        if (!noActive || activePage !== 'page1' || noLocked) return;
+
+        // get mouse coordinates relative to viewport
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+
+        // get button group bounding box
+        const group = buttonGroup.getBoundingClientRect();
+        const btn = btnNo.getBoundingClientRect();
+        const heah = btnHeah.getBoundingClientRect();
+
+        // calculate button center
+        const btnCenterX = btn.left + btn.width / 2;
+        const btnCenterY = btn.top + btn.height / 2;
+
+        // vector from mouse to button (where button wants to go to escape)
+        let dx = btnCenterX - mouseX;
+        let dy = btnCenterY - mouseY;
+
+        // if mouse is far (>280px), don't move
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance > 280) return;  // too far, let it rest
+
+        // Increment attempt count on first close approach
+        if (distance < 150 && noAttemptCount === 0) {
+          noAttemptCount++;
+          // Show visual feedback - will trigger shake animation
+          btnNo.classList.add('attempt-warning');
+          setTimeout(() => btnNo.classList.remove('attempt-warning'), 600);
+        }
+
+        // normalize and push away strongly
+        const strength = Math.min(150, 400 / (distance + 20));  // increased strength
+        let moveX = 0, moveY = 0;
+
+        if (Math.abs(dx) > 5) moveX = dx > 0 ? strength : -strength;
+        if (Math.abs(dy) > 5) moveY = dy > 0 ? strength : -strength;
+
+        // but we also add some randomness to feel alive
+        moveX += (Math.random() - 0.5) * 50;
+        moveY += (Math.random() - 0.5) * 50;
+
+        // compute new position (relative to document, using left/top)
+        let newLeft = btn.left + moveX;
+        let newTop = btn.top + moveY;
+
+        // apply using left/top (in document coordinates)
+        btnNo.style.left = newLeft + 'px';
+        btnNo.style.top = newTop + 'px';
+        btnNo.style.right = 'auto';
+        btnNo.style.bottom = 'auto';
+        btnNo.style.position = 'fixed';
+      }
+
+      // attach mousemove to whole window for instant flee
+      window.addEventListener('mousemove', (e) => {
+        if (noActive && activePage === 'page1') {
+          fleeFromCursor(e);
+        }
+      });
+
+      // also for touch move (mobile)
+      window.addEventListener('touchmove', (e) => {
+        if (noActive && activePage === 'page1' && !noLocked) {
+          e.preventDefault();  // prevent scrolling while touching
+          const touch = e.touches[0];
+          if (touch) {
+            // Track attempt
+            const btn = btnNo.getBoundingClientRect();
+            const distance = Math.sqrt(Math.pow(touch.clientX - (btn.left + btn.width/2), 2) + Math.pow(touch.clientY - (btn.top + btn.height/2), 2));
+            if (distance < 150 && noAttemptCount === 0) {
+              noAttemptCount++;
+              btnNo.classList.add('attempt-warning');
+              setTimeout(() => btnNo.classList.remove('attempt-warning'), 600);
+            }
+            fleeFromCursor(touch);
+          }
+        }
+      }, { passive: false });
+
+      // additional safety: click on no is completely neutered
+      btnNo.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (noActive && !noLocked) {
+          // Track this as an attempt and lock
+          if (noAttemptCount === 0) {
+            noAttemptCount++;
+            btnNo.classList.add('attempt-warning');
+            setTimeout(() => btnNo.classList.remove('attempt-warning'), 600);
+          }
+          // Move away aggressively
+          btnNo.style.position = 'fixed';
+          btnNo.style.left = Math.random() * (window.innerWidth - btnNo.clientWidth) + 'px';
+          btnNo.style.top = Math.random() * (window.innerHeight - btnNo.clientHeight) + 'px';
+        } else if (noLocked) {
+          // Already locked, show lock animation
+          btnNo.classList.add('locked');
+          setTimeout(() => btnNo.classList.remove('locked'), 500);
+        }
+        return false;
+      });
+
+      // on touch start also prevent and move
+      btnNo.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (noActive && !noLocked) {
+          // Track attempt
+          if (noAttemptCount === 0) {
+            noAttemptCount++;
+            noLocked = true;  // Lock after first touch attack
+            btnNo.classList.add('locked');
+            // Show message
+            alert('Looks like you really want this "no" button! 😄 But it keeps running away from you! \n\nMaybe just click "heah" instead? 💛');
+          }
+          // force teleport - anywhere on screen
+          btnNo.style.position = 'fixed';
+          btnNo.style.left = Math.random() * (window.innerWidth - btnNo.clientWidth) + 'px';
+          btnNo.style.top = Math.random() * (window.innerHeight - btnNo.clientHeight) + 'px';
+        }
+      }, { passive: false });
+
+      // reposition on window resize to avoid getting stuck outside
+      window.addEventListener('resize', () => {
+        if (activePage === 'page1') {
+          // reset to center
+          btnNo.style.position = 'fixed';
+          btnNo.style.left = window.innerWidth / 2 + 'px';
+          btnNo.style.top = window.innerHeight / 2 + 'px';
+        }
+      });
+
+      // mouseenter to trigger flee effect
+      btnNo.addEventListener('mouseenter', (e) => {
+        if (noActive && activePage === 'page1' && !noLocked) {
+          fleeFromCursor(e);
+        } else if (noLocked) {
+          btnNo.classList.add('locked');
+          setTimeout(() => btnNo.classList.remove('locked'), 500);
+        }
+      });
+
+      // ---- HEAH button ----
+      btnHeah.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (activePage !== 'page1') return;
+
+        // switch page
+        page1.classList.remove('active-page');
+        page2.classList.add('active-page');
+        activePage = 'page2';
+        noActive = false;  // stop no movement
+
+        // reset no button for next time - fixed positioning
+        btnNo.style.position = 'fixed';
+        btnNo.style.left = window.innerWidth / 2 + 'px';
+        btnNo.style.top = window.innerHeight / 2 + 'px';
+        btnNo.style.right = 'auto';
+        btnNo.style.bottom = 'auto';
+
+        // show festival fireworks
+        fireworksContainer.style.display = 'block';
+        generateBigFireworks(45);
+        generateFloatingStars(25);
+        document.body.style.background = '#fad481';
+      });
+
+      // ---- ACCHAH button ----
+      btnAcchah.addEventListener('click', (e) => {
+        e.preventDefault();
+        page2.classList.remove('active-page');
+        page3.classList.add('active-page');
+        activePage = 'page3';
+
+        // hide fireworks
+        fireworksContainer.style.display = 'none';
+        document.body.style.background = '#f3cf9e';
+      });
+
+      // ---- FIREWORKS generator (more interactive spark) ----
+      function generateBigFireworks(count) {
+        if (!fireworksContainer) return;
+        fireworksContainer.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('div');
+          p.className = 'firework-particle';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.top = Math.random() * 100 + '%';
+          p.style.background = `radial-gradient(circle, #fffeb0, hsl(${Math.random()*60 + 20}, 90%, 65%))`;
+          p.style.width = Math.random() * 30 + 10 + 'px';
+          p.style.height = p.style.width;
+          p.style.animationDelay = Math.random() * 1.2 + 's';
+          p.style.animationDuration = Math.random() * 1.2 + 0.7 + 's';
+          p.style.boxShadow = `0 0 50px ${Math.random()*50+20}px gold`;
+          fireworksContainer.appendChild(p);
+        }
+      }
+
+      function generateFloatingStars(count) {
+        for (let i=0; i<count; i++) {
+          const s = document.createElement('div');
+          s.className = 'glitter-star';
+          s.textContent = ['✨','🌟','💫','🎇','✨'][Math.floor(Math.random()*4)];
+          s.style.left = Math.random() * 90 + 5 + '%';
+          s.style.top = Math.random() * 90 + 5 + '%';
+          s.style.fontSize = (Math.random()*35 + 20) + 'px';
+          s.style.animationDelay = Math.random() * 2 + 's';
+          s.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+          fireworksContainer.appendChild(s);
+        }
+      }
+
+      // initialize no button with fixed positioning so it can move anywhere
+      btnNo.style.position = 'fixed';
+      btnNo.style.left = window.innerWidth / 2 + 'px';
+      btnNo.style.top = window.innerHeight / 2 + 'px';
+      btnNo.style.right = 'auto';
+      btnNo.style.bottom = 'auto';
+      // ensure group has relative positioning
+      buttonGroup.style.position = 'relative';
+
+      // preload page state
+      page1.classList.add('active-page');
+      page2.classList.remove('active-page');
+      page3.classList.remove('active-page');
+      activePage = 'page1';
+      noActive = true;
+
+      // extra interactive: if user tries to catch no with touch, also flee massively
+      window.addEventListener('touchstart', (e) => {
+        if (noActive && activePage === 'page1') {
+          const touch = e.touches[0];
+          if (touch) fleeFromCursor(touch);
+        }
+      }, { passive: true });
+
+      // also move on first hover
+      btnNo.addEventListener('mouseenter', (e) => {
+        if (noActive) fleeFromCursor(e);
+      });
+
+      // and keep moving as long as mouse moves near
+    })();
+  </script>
+</body>
+</html>
